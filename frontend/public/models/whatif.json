@@ -1,0 +1,1 @@
+{"features":["rainfall","temperature","fertilizer","irrigation","days"],"intercept":0.00168,"weights":[0.004998,0.019904,1.500448,1.199594,2e-05],"metrics":{"rows":1000000,"r2":0.913,"typicalError":0.5}}

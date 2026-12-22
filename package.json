@@ -1,0 +1,20 @@
+{
+  "name": "agro-aid-portfolio",
+  "version": "2.0.0",
+  "description": "Smart Agriculture AI & Farming Advisory Platform - React Frontend",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview"
+  },
+  "keywords": [
+    "agriculture",
+    "crop-recommendation",
+    "yield-prediction",
+    "soil-fertility",
+    "react",
+    "ai"
+  ],
+  "author": "AgroAid Team",
+  "license": "MIT"
+}

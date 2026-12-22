@@ -1,62 +1,65 @@
-# Agro-Aid
+# AgroAid
 
-Agro-Aid is a smart farming solution designed to assist farmers with crop recommendations, yield predictions, soil fertility analysis, and crop health assessments. The platform leverages machine learning models and real-time data to provide actionable insights for better agricultural outcomes.
+Crop, soil and yield tools for Indian farms. Enter your readings and get an answer in plain words.
 
-![Agro-Aid](screenshots/1.jpg)
-![Weather Dashboard](screenshots/2.png)
-![Forum](screenshots/3.jpg)
-![Chatbot](screenshots/4.jpg)
+![Home page](screenshots/home.jpg)
 
+| Find a crop | Look up yields | Field weather |
+|---|---|---|
+| ![Crop page](screenshots/crop.jpg) | ![Yield page](screenshots/yield.jpg) | ![Weather page](screenshots/weather.jpg) |
 
-## Features
+## What it does
 
-### 1. Crop Recommendation
-- Recommends the most suitable crops based on soil and environmental conditions.
-- Utilizes a machine learning model trained on soil parameters like nitrogen, phosphorus, potassium, temperature, humidity, pH, and rainfall.
-- Accessible via the [Crop Recommendation](pages/crop_recommendation.html) page.
+| Page | What you get | Based on |
+|---|---|---|
+| `/crop` | The best of 22 crops for seven readings, and how your field compares with fields that grew it | Random forest, 2,200 readings, 99.5% correct in cross-validation |
+| `/soil` | A fertility grade, a rating for each of 12 lab values, and what to add | Random forest, 880 soil tests, 90% correct (64% balanced: the "highly fertile" class has only 39 samples), plus soil health card limits |
+| `/yield` | Past yields by district, crop and season, compared with the state and India | 131,193 district records, median error 15% on held-out records |
+| `/yield`, What-if planner | The effect of rain, fertiliser and irrigation | Linear regression on a synthetic dataset, R² 0.91 |
+| `/stress` | A plant stress level and the one change that helps most | Random forest, 1,200 sensor readings from ten plants |
+| `/weather` | A 7-day forecast and the best hours to spray | [Open-Meteo](https://open-meteo.com/), no API key needed |
+| `/forum` | Worked questions and your own notes | Saved in your browser only |
+| AgroBot | Farming answers in chat | Gemini when `app.py` is running with a key, a short offline guide otherwise |
 
-### 2. Yield Prediction
-- Predicts crop yield based on land area, production, state, crop type, district, and season.
-- Uses a trained machine learning model for accurate forecasting.
-- Available on the [Yield Prediction](pages/yield_prediction.html) page.
+The models run in the browser, so the site works without a server.
 
-### 3. Soil Fertility Analysis
-- Analyzes soil health to determine fertility levels.
-- Provides recommendations for soil improvement.
-- Found on the [Soil Fertility Analysis](pages/soil_fertility_analysis.html) page.
+## Run it
 
-### 4. Crop Health Assessment
-- Assesses the stress levels and health of crops.
-- Helps in identifying potential issues early.
-- Accessible through the [Crop Health Assessment](pages/stress_levels.html) page.
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-### 5. Weather Dashboard
-- Displays current weather conditions and a 5-day forecast.
-- Helps farmers plan their activities based on weather predictions.
-- Available on the [Weather Dashboard](Weather-Dashboard/indexweather.html).
+Open the address it prints (usually http://localhost:5173).
 
-### 6. Ask Us Forum
-- A community forum for users to ask questions and share knowledge.
-- Accessible via the [Ask Us](Form/indexform.html) page.
+### Turn on Gemini for AgroBot (optional)
 
-## Chatbot
-- An AI-powered chatbot for instant agricultural advice.
-- Can be accessed directly from the homepage using the "Chat with AgroAid" button.
+```bash
+pip install -r requirements.txt
+```
 
-## Technologies Used
-- **Frontend**: HTML, CSS, JavaScript
-- **Backend**: Flask (Python)
-- **Machine Learning**: Scikit-learn, Joblib
-- **APIs**: Google Generative AI (Gemini), OpenWeatherMap
-- **Data Handling**: Pandas, NumPy
+Set `GEMINI_API_KEY` in your terminal, then run `python app.py`. The dev server passes chat messages to it on port 5500. After `npm run build` in `frontend/`, `app.py` also serves the finished site at http://127.0.0.1:5500.
 
-## Setup Instructions
-1. Clone the repository.
-2. Install required Python packages:
-   ```bash
-   pip install flask flask-cors google-generativeai scikit-learn joblib pandas numpy
+### Rebuild the models
 
- 🤝 Project Credits: 
+```bash
+pip install -r ml/requirements.txt
+python ml/export_models.py
+```
+
+This trains on the datasets in `Models/` and writes `frontend/public/models/*.json`.
+
+## Where things are
+
+- `frontend/`: the React app (Vite, plain CSS)
+- `app.py`: chat endpoint and production server (Flask)
+- `ml/export_models.py`: trains and exports the models
+- `Models/`: datasets and notebooks
+- `index.html`, `pages/`, `js/`, `css/`, `assets/`, `Form/`, `Weather-Dashboard/`, `AgroAid_Chatbot/`, `api/`, `mlmodelflask.py`: the first version, kept as an archive
+
+🤝 Project Credits: 
 * **Team:** This project was developed as a collaborative group effort.
-* **My Contribution:** Frontend development , UI design 
+* **My Contribution:** Frontend development, Modern React UI/UX design & precision agronomy workflows.
 * **Note:** This repository is a personal portfolio archive.
+

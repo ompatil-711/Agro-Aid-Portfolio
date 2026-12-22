@@ -1,1 +1,4 @@
 Models/YieldbyProduction/best_rf_yield.pkl
+__pycache__/
+.venv/
+.env

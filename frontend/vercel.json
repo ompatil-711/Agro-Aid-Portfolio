@@ -1,3 +1,0 @@
-{
-  "rewrites": [{ "source": "/((?!api/|assets/|models/|photos/).*)", "destination": "/index.html" }]
-}

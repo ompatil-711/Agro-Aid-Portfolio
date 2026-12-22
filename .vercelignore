@@ -1,0 +1,19 @@
+# Only frontend/ is deployed. The rest is the first version, training data and the local Flask server.
+/AgroAid_Chatbot
+/Form
+/Models
+/Weather-Dashboard
+/api
+/assets
+/css
+/fonts
+/images
+/js
+/ml
+/pages
+/screenshots
+/*.py
+/requirements.txt
+/index.html
+/script2.js
+/style.css
